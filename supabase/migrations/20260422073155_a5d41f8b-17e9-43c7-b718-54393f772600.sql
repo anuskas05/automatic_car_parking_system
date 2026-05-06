@@ -1,0 +1,1 @@
+ALTER TABLE public.vehicles ADD CONSTRAINT vehicles_user_plate_unique UNIQUE (user_id, number_plate);

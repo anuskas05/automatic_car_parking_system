@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   Smart Parking & Toll Plaza — Slate & Steel design system.
+   Enterprise IoT dashboard. All colors HSL. All radii / fonts tokenized.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Slate & Steel — light mode (canvas) */
+    --background: 210 20% 98%;
+    --foreground: 222 32% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 32% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 32% 14%;
+
+    /* Primary = deep slate */
+    --primary: 217 33% 17%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 215 16% 93%;
+    --secondary-foreground: 217 33% 17%;
+
+    --muted: 215 16% 95%;
+    --muted-foreground: 215 14% 42%;
+
+    --accent: 215 25% 27%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 90%;
+    --ring: 217 33% 17%;
+
+    --radius: 0.5rem;
+
+    /* Status semantic tokens — slot map / toll badges */
+    --status-free: 152 60% 40%;
+    --status-free-bg: 152 60% 94%;
+    --status-occupied: 0 72% 51%;
+    --status-occupied-bg: 0 72% 96%;
+    --status-reserved: 38 92% 50%;
+    --status-reserved-bg: 38 92% 95%;
+    --status-maintenance: 215 14% 42%;
+    --status-maintenance-bg: 215 14% 92%;
+
+    /* Surfaces & gradients */
+    --surface-1: 215 16% 96%;
+    --surface-2: 215 16% 92%;
+    --gradient-hero: linear-gradient(135deg, hsl(217 33% 17%) 0%, hsl(217 25% 27%) 60%, hsl(215 14% 42%) 100%);
+    --gradient-grid: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(215 16% 95%) 100%);
+    --shadow-elevated: 0 1px 0 hsl(215 20% 88%), 0 8px 32px -12px hsl(217 33% 17% / 0.18);
+    --shadow-soft: 0 1px 2px hsl(217 33% 17% / 0.06), 0 2px 8px -4px hsl(217 33% 17% / 0.08);
+
+    /* Sidebar */
+    --sidebar-background: 217 33% 12%;
+    --sidebar-foreground: 210 20% 88%;
+    --sidebar-primary: 210 20% 98%;
+    --sidebar-primary-foreground: 217 33% 17%;
+    --sidebar-accent: 217 33% 18%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 217 33% 22%;
+    --sidebar-ring: 215 20% 65%;
+  }
+
+  .dark {
+    --background: 217 33% 9%;
+    --foreground: 210 20% 96%;
+
+    --card: 217 33% 12%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 217 33% 12%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 210 20% 96%;
+    --primary-foreground: 217 33% 17%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 96%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 215 20% 65%;
+
+    --status-free: 152 60% 45%;
+    --status-free-bg: 152 50% 18%;
+    --status-occupied: 0 72% 55%;
+    --status-occupied-bg: 0 60% 22%;
+    --status-reserved: 38 92% 55%;
+    --status-reserved-bg: 38 60% 22%;
+    --status-maintenance: 215 14% 65%;
+    --status-maintenance-bg: 215 14% 22%;
+
+    --surface-1: 217 33% 12%;
+    --surface-2: 217 33% 15%;
+    --gradient-hero: linear-gradient(135deg, hsl(217 33% 9%) 0%, hsl(217 25% 17%) 60%, hsl(215 14% 32%) 100%);
+    --gradient-grid: linear-gradient(180deg, hsl(217 33% 9%) 0%, hsl(217 33% 12%) 100%);
+    --shadow-elevated: 0 1px 0 hsl(217 33% 20%), 0 8px 32px -12px hsl(0 0% 0% / 0.5);
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.4), 0 2px 8px -4px hsl(0 0% 0% / 0.3);
+
+    --sidebar-background: 217 33% 7%;
+    --sidebar-foreground: 210 20% 88%;
+    --sidebar-primary: 210 20% 96%;
+    --sidebar-primary-foreground: 217 33% 17%;
+    --sidebar-accent: 217 33% 14%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 215 20% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono, code, kbd, pre {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+@layer components {
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+}
