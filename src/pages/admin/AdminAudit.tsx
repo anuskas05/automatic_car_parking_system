@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
 import { format } from "date-fns";
-
+import FaceRecognition from "@/components/FaceRecognition";
 export default function AdminAudit() {
   const [items, setItems] = useState<any[]>([]);
   useEffect(() => {
@@ -17,6 +17,9 @@ export default function AdminAudit() {
 
   return (
     <>
+    <div>
+    <FaceRecognition />
+  </div>
       <PageHeader title="Audit log" description="Every admin action recorded for compliance." />
       <div className="px-6 py-8 md:px-10">
         <Card className="overflow-hidden">
